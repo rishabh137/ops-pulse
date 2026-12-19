@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OpsPulse | Operations dashboard</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong>◈ OpsPulse</strong><span>OPERATIONS / SERVICE HEALTH</span>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <small>DAILY OPERATIONS BRIEF</small>
+          <h1>Service overview</h1>
+          <p>
+            Spot degradation, understand impact and prioritize your next action.
+          </p>
+        </div>
+        <span class="tag">Historical dataset · UTC dates</span>
+      </div>
+      <form id="filters">
+        <label
+          >Service<select id="service">
+            <option value="">All services</option>
+          </select></label
+        ><label>From<input id="from" type="date" /></label
+        ><label>To<input id="to" type="date" /></label
+        ><label>Search<input id="q" placeholder="Service or region" /></label
+        ><button>Apply filters</button
+        ><button type="button" id="reset" class="secondary">Reset</button>
+      </form>
+      <p id="status" role="status"></p>
+      <section id="metrics" class="metrics"></section>
+      <section class="panel">
+        <h2>Needs attention</h2>
+        <p class="muted">
+          Last 7 days versus preceding 7 days within your selection.
+        </p>
+        <div id="alerts"></div>
+      </section>
+      <section class="panel">
+        <h2>Daily error rate</h2>
+        <p class="muted">
+          Request-weighted rate across selected services. Gaps indicate missing
+          data.
+        </p>
+        <div id="chart"></div>
+      </section>
+      <section class="panel">
+        <h2>Service breakdown</h2>
+        <p class="muted">
+          Sorted by error rate · latency is the mean of reported daily p95
+          values, not an aggregate p95.
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Requests</th>
+                <th>Error rate</th>
+                <th>Mean daily p95</th>
+                <th>Known cost</th>
+              </tr>
+            </thead>
+            <tbody id="services"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel">
+        <details>
+          <summary>Data quality report (entire dataset)</summary>
+          <div id="quality"></div>
+        </details>
+      </section>
+      <section class="panel">
+        <details>
+          <summary>Daily records</summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Service</th>
+                  <th>Region</th>
+                  <th>Requests</th>
+                  <th>Errors</th>
+                  <th>p95 ms</th>
+                  <th>Cost</th>
+                </tr>
+              </thead>
+              <tbody id="records"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    </main>
+    <footer>OpsPulse · Operational signals, not SLA guarantees</footer>
+  </body>
+</html>
